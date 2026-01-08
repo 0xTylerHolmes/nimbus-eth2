@@ -12,4 +12,26 @@ specrefs:
     - types.yml
 
   exceptions:
-    # Add any exceptions here
+    types:
+      # Not implemented - used in KZG batch verification functions
+      - CommitmentIndex
+      # Internal uint8 for memory efficiency, spec uint64
+      - CommitteeIndex
+      # External kzg4844 library
+      - G1Point
+      # External kzg4844 library
+      - KZGCommitment
+      # External kzg4844 library
+      - KZGProof
+      # Only NODE_ID_BITS defined, type not implemented
+      - NodeID
+      # Used as Bytes8 but not a distinct type
+      - PayloadId
+      # Uses Eth2Digest directly, no Root alias
+      - Root
+      # Internal uint8 for memory efficiency, spec uint64
+      - SubnetID
+      # Internal uint32 for memory efficiency, spec uint64
+      - ValidatorIndex
+      # External web3 library
+      - VersionedHash
