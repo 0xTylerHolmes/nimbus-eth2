@@ -1,0 +1,15 @@
+version: v1.6.1
+style: full
+
+specrefs:
+  files:
+    - constants.yml
+    - configs.yml
+    - presets.yml
+    - functions.yml
+    - containers.yml
+    - dataclasses.yml
+    - types.yml
+
+  exceptions:
+    # Add any exceptions here
