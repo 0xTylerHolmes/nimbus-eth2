@@ -12,6 +12,29 @@ specrefs:
     - types.yml
 
   exceptions:
+    constants:
+      # External kzg4844 library
+      - BYTES_PER_COMMITMENT
+      - BYTES_PER_PROOF
+      - FIAT_SHAMIR_PROTOCOL_DOMAIN
+      - KZG_ENDIANNESS
+      - KZG_SETUP_G2_LENGTH
+      - KZG_SETUP_G2_MONOMIAL
+      - PRIMITIVE_ROOT_OF_UNITY
+      - RANDOM_CHALLENGE_KZG_BATCH_DOMAIN
+      - RANDOM_CHALLENGE_KZG_CELL_BATCH_DOMAIN
+      # External BLS library
+      - G1_POINT_AT_INFINITY
+      - G2_POINT_AT_INFINITY
+      # Not implemented
+      - BASIS_POINTS
+      - ENDIANNESS
+      - INTERVALS_PER_SLOT
+      - MAX_CONCURRENT_REQUESTS
+      - SAFE_SLOTS_TO_IMPORT_OPTIMISTICALLY
+      - UINT256_MAX
+      - UINT64_MAX
+      - UINT64_MAX_SQRT
     containers:
       # Spec-only container, not implemented
       - Eth1Block
