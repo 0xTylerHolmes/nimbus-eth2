@@ -12,6 +12,11 @@ specrefs:
     - types.yml
 
   exceptions:
+    containers:
+      # Spec-only container, not implemented
+      - Eth1Block
+      # Spec-only container for gloas fork choice
+      - ForkChoiceNode
     types:
       # Not implemented - used in KZG batch verification functions
       - CommitmentIndex
