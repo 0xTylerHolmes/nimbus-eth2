@@ -12,6 +12,9 @@ specrefs:
     - types.yml
 
   exceptions:
+    configs:
+      # Not implemented (gloas networking)
+      - MAX_REQUEST_PAYLOADS
     constants:
       # External kzg4844 library
       - BYTES_PER_COMMITMENT
@@ -41,25 +44,39 @@ specrefs:
       # Spec-only container for gloas fork choice
       - ForkChoiceNode
     types:
-      # Not implemented - used in KZG batch verification functions
-      - CommitmentIndex
-      # Internal uint8 for memory efficiency, spec uint64
-      - CommitteeIndex
       # External kzg4844 library
       - G1Point
-      # External kzg4844 library
       - KZGCommitment
-      # External kzg4844 library
       - KZGProof
-      # Only NODE_ID_BITS defined, type not implemented
-      - NodeID
-      # Used as Bytes8 but not a distinct type
-      - PayloadId
-      # Uses Eth2Digest directly, no Root alias
-      - Root
-      # Internal uint8 for memory efficiency, spec uint64
-      - SubnetID
-      # Internal uint32 for memory efficiency, spec uint64
-      - ValidatorIndex
       # External web3 library
       - VersionedHash
+      # Smaller internal types for memory efficiency
+      - CommitteeIndex   # uint8, spec uses uint64
+      - SubnetID         # uint8, spec uses uint64
+      - ValidatorIndex   # uint32, spec uses uint64
+      # Alternative representations
+      - PayloadId        # Bytes8, no distinct type
+      - Root             # uses Eth2Digest directly
+      # Not implemented
+      - CommitmentIndex
+      - NodeID
+    dataclasses:
+      # External web3 library (Engine API types in nim-web3)
+      - GetPayloadResponse#bellatrix
+      - GetPayloadResponse#capella
+      - GetPayloadResponse#deneb
+      - GetPayloadResponse#electra
+      - GetPayloadResponse#fulu
+      - NewPayloadRequest#bellatrix
+      - NewPayloadRequest#deneb
+      - NewPayloadRequest#electra
+      - PayloadAttributes#bellatrix
+      - PayloadAttributes#capella
+      - PayloadAttributes#deneb
+      # Different Implementations
+      - LatestMessage#phase0
+      - LatestMessage#gloas
+      - Store#phase0
+      - Store#gloas
+      # Not implemented
+      - OptimisticStore
